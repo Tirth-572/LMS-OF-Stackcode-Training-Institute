@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <p>Welcome back, Tirth!</p>
+            </div>
+
+            <div class="schedule-section">
+                <div class="section-header">
+                    <h3>Today's Schedule</h3>
+                    <a href="#" class="view-all">View All Tasks</a>
+                </div>
+
+                <div class="tasks-container">
+                    <h4 class="section-subtitle">TASKS DUE & OVERDUE</h4>
+                    <div class="task-cards">
+                        <!-- Task 1 -->
+                        <div class="task-card danger-border">
+                            <div class="card-header">
+                                <h5 class="task-title">Tanstack query</h5>
+                                <span class="badge danger">Overdue</span>
+                            </div>
+                            <p class="task-desc">Task: Build a CRUD App using TanStack Query + Axios + MockAPI You will
+                                build a...</p>
+                            <a href="task-details.html" class="view-details">View Details</a>
+                        </div>
+
+                        <!-- Task 2 -->
+                        <div class="task-card danger-border">
+                            <div class="card-header">
+                                <h5 class="task-title">fetch Api using movkapi</h5>
+                                <span class="badge danger">Overdue</span>
+                            </div>
+                            <p class="task-desc">fetch Api using movkapi</p>
+                            <a href="task-details.html" class="view-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notes-container">
+                    <!-- Note -->
+                    <div class="note-card">
+                        <div class="note-header">
+                            <h5><i class="fa-regular fa-file"></i> Sticky Note (Private)</h5>
+                            <span class="note-status">AUTO SAVED TO DEVICE</span>
+                        </div>
+                        <p class="note-content" contenteditable="true" spellcheck="false">Props,</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

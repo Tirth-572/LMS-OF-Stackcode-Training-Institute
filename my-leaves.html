@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Leaves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item active"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content" style="padding-top: 24px;">
+            <div class="page-title-row">
+                <div>
+                    <h2 class="page-title">My Leaves</h2>
+                    <p class="page-subtitle">Track your leave requests and approvals</p>
+                </div>
+                <button class="btn-primary" id="applyLeaveBtn">
+                    <i class="fa-solid fa-plus"></i> Apply for Leave
+                </button>
+            </div>
+
+            <div class="leave-cards-container">
+                <div class="leave-stat-card pending">
+                    <div class="leave-stat-header">
+                        <span>Pending Requests</span>
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="leave-stat-value">0</div>
+                </div>
+
+                <div class="leave-stat-card approved">
+                    <div class="leave-stat-header">
+                        <span>Approved Leaves</span>
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <div class="leave-stat-value">2</div>
+                </div>
+
+                <div class="leave-stat-card rejected">
+                    <div class="leave-stat-header">
+                        <span>Rejected Requests</span>
+                        <i class="fa-regular fa-circle-xmark"></i>
+                    </div>
+                    <div class="leave-stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="payment-history-card">
+                <h2>Leave History</h2>
+                <table class="data-table mt-4">
+                    <thead>
+                        <tr>
+                            <th>Dates</th>
+                            <th>Duration</th>
+                            <th>Type & Reason</th>
+                            <th>Attach</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                            <th>Comments</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="display: flex; gap: 8px; align-items: flex-start; color: #4a5568;">
+                                    <i class="fa-regular fa-calendar" style="margin-top: 3px; font-size: 14px;"></i>
+                                    <span>Mar 23, 2026 - Apr 7,<br>2026</span>
+                                </div>
+                            </td>
+                            <td><span class="duration-badge">16 Days</span></td>
+                            <td>Other</td>
+                            <td><i class="fa-solid fa-paperclip" style="color: #f97316;"></i></td>
+                            <td><span style="color: #9ca3af;">Mar 16, 2026</span></td>
+                            <td><span class="status-badge approved"><i class="fa-regular fa-circle-check"></i>
+                                    APPROVED</span></td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="display: flex; gap: 8px; align-items: flex-start; color: #4a5568;">
+                                    <i class="fa-regular fa-calendar" style="margin-top: 3px; font-size: 14px;"></i>
+                                    <span>Mar 17, 2026 - Mar 20,<br>2026</span>
+                                </div>
+                            </td>
+                            <td><span class="duration-badge">4 Days</span></td>
+                            <td>Casual Leave</td>
+                            <td><i class="fa-solid fa-paperclip" style="color: #f97316;"></i></td>
+                            <td><span style="color: #9ca3af;">Mar 16, 2026</span></td>
+                            <td><span class="status-badge approved"><i class="fa-regular fa-circle-check"></i>
+                                    APPROVED</span></td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Apply Leave Modal -->
+    <div class="modal-overlay" id="leaveModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Draft Leave Application</h3>
+                <button class="close-modal-btn" id="closeLeaveModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="mail-controls">
+                    <button class="btn-secondary" id="aiSuggestBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> AI
+                        Suggestion</button>
+                    <button class="btn-secondary" id="exportMailBtn"><i class="fa-solid fa-download"></i> Export
+                        Mail</button>
+                    <!-- Hidden file input for import -->
+                    <input type="file" id="importMailInput" accept=".txt" style="display: none;">
+                    <button class="btn-secondary" id="importMailBtn"><i class="fa-solid fa-upload"></i> Import
+                        Mail</button>
+                </div>
+
+                <div class="form-group mb-3" style="margin-bottom: 12px;">
+                    <label
+                        style="font-size: 13px; font-weight: 600; color: #1a202c; display: block; margin-bottom: 4px;">Subject</label>
+                    <input type="text" id="mailSubject" class="form-control"
+                        style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;"
+                        placeholder="e.g. Leave Application for 3 days">
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="font-size: 13px; font-weight: 600; color: #1a202c; display: block; margin-bottom: 4px;">Application
+                        Body</label>
+                    <textarea id="mailBody" class="textarea-control"
+                        placeholder="Write your leave application here or use AI Suggestion..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelLeaveBtn">Cancel</button>
+                <button class="btn-primary" id="sendLeaveBtn"><i class="fa-regular fa-paper-plane"></i> Send
+                    Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (reused from index/profile) -->
+    <div class="toast" id="successToast">
+        <div class="toast-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4>Success</h4>
+            <p id="toastMessage">Application submitted successfully.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

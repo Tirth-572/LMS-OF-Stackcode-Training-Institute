@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item active"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h2>My Tasks</h2>
+                <p>Manage your assignments and track your progress.</p>
+            </div>
+
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-card-left">
+                        <span class="summary-card-title">Active Tasks</span>
+                        <span class="summary-card-value">2</span>
+                    </div>
+                    <div class="summary-icon-wrapper bg-blue-light text-blue">
+                        <i class="fa-regular fa-clipboard"></i>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-left">
+                        <span class="summary-card-title">Action Required</span>
+                        <span class="summary-card-value text-yellow">1</span>
+                    </div>
+                    <div class="summary-icon-wrapper bg-yellow-light text-yellow">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-left">
+                        <span class="summary-card-title">Overdue</span>
+                        <span class="summary-card-value text-red">2</span>
+                    </div>
+                    <div class="summary-icon-wrapper bg-red-light text-red">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-left">
+                        <span class="summary-card-title">Completed</span>
+                        <span class="summary-card-value text-green">0</span>
+                    </div>
+                    <div class="summary-icon-wrapper bg-green-light text-green">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs-container">
+                <div class="tab-btn active">
+                    Active Tasks <span class="tab-badge">2</span>
+                </div>
+                <div class="tab-btn">
+                    Under Review (0)
+                </div>
+                <div class="tab-btn">
+                    History
+                </div>
+            </div>
+
+            <div class="task-list-cards">
+                <!-- Task 1 -->
+                <div class="my-task-card">
+                    <div class="my-task-card-content">
+                        <div class="task-header-row">
+                            <span class="task-badge-outline">Task</span>
+                            <span class="task-badge-solid">Overdue</span>
+                        </div>
+                        <h3 class="my-task-title">Tanstack query</h3>
+                        <div class="task-meta">
+                            <div class="due-date">
+                                <i class="fa-regular fa-calendar"></i> Due: March 17th, 2026
+                            </div>
+                            <div class="task-creator">
+                                By: <span class="author">Safik Mahammad</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="my-task-btn" onclick="window.location.href='task-details.html'">View Details <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="my-task-card">
+                    <div class="my-task-card-content">
+                        <div class="task-header-row">
+                            <span class="task-badge-outline">Task</span>
+                            <span class="task-badge-solid">Overdue (Rejected)</span>
+                        </div>
+                        <h3 class="my-task-title">fetch Api using movkapi</h3>
+                        <div class="task-meta">
+                            <div class="due-date">
+                                <i class="fa-regular fa-calendar"></i> Due: March 3rd, 2026
+                            </div>
+                            <div class="task-creator">
+                                By: <span class="author">Safik Mahammad</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="my-task-btn" onclick="window.location.href='task-details.html'">View Details <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

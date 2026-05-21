@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode LMS - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+    <div class="login-container">
+        <!-- Left Side: Login Form -->
+        <div class="login-left">
+            <div class="login-logo-container">
+                <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+                <p class="subtitle">TRAINING INSTITUTE</p>
+            </div>
+
+            <div class="login-form-card" id="auth-card">
+                <h2 id="auth-title">Sign In</h2>
+                <p id="auth-subtitle" style="font-size: 14px; color: var(--text-light); margin-bottom: 24px;">Please
+                    login to your account to continue</p>
+
+                <!-- STEP 1: Basic Login -->
+                <form class="login-form" id="step-1-login">
+                    <div class="form-group">
+                        <label>Username <span>*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter your username" value="Tirth Vadariya"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password <span>*</span></label>
+                        <input type="password" class="form-control" placeholder="Enter your password" value="password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">Continue</button>
+
+                    <div class="login-footer-note">
+                        <i class="fa-solid fa-lock"></i> User accounts are managed by administrators
+                    </div>
+                </form>
+
+                <!-- STEP 2: OTP Verification -->
+                <form class="login-form hidden" id="step-2-otp">
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" required class="otp-box">
+                        <input type="text" maxlength="1" required class="otp-box">
+                        <input type="text" maxlength="1" required class="otp-box">
+                        <input type="text" maxlength="1" required class="otp-box">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Verify OTP</button>
+                    <p style="text-align: center; margin-top: 16px; font-size: 14px;"><a href="#"
+                            style="color: var(--primary-color);">Resend OTP</a></p>
+                </form>
+
+                <!-- STEP 3: Face Verification -->
+                <form class="login-form hidden" id="step-3-face">
+                    <div class="face-scanner" id="face-scanner-box">
+                        <div class="scanner-frame"
+                            style="width:100%; height:100%; border-radius:50%; position:absolute; top:0; left:0;"></div>
+                        <div class="scanner-line"></div>
+                        <i class="fa-solid fa-user-lock fa-3x" id="face-icon" style="color: #94a3b8;"></i>
+                    </div>
+                    <p id="scan-status"
+                        style="text-align: center; margin-bottom: 24px; font-weight: 500; height: 20px;"></p>
+                    <button type="button" id="start-scan-btn" class="btn-primary" style="width: 100%;">Start
+                        Scan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Side: Welcome info -->
+        <div class="login-right">
+            <div class="welcome-header">
+                <h2>Welcome to StackCode LMS</h2>
+                <p>A comprehensive learning management system for educational centers and institutions.</p>
+            </div>
+
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon bg-orange-light">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Structured Learning Paths</h3>
+                        <p>Follow curated learning paths to master skills from basic to advanced levels.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon bg-orange-light">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Rich Content Formats</h3>
+                        <p>Access diverse learning materials including videos, code snippets, PDFs, and interactive
+                            quizzes.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon bg-orange-light">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Track Your Progress</h3>
+                        <p>Monitor your learning journey with detailed progress tracking and achievements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multi-Step Auth Logic -->
+    <script>
+        const step1 = document.getElementById('step-1-login');
+        const step2 = document.getElementById('step-2-otp');
+        const step3 = document.getElementById('step-3-face');
+        const authTitle = document.getElementById('auth-title');
+        const authSubtitle = document.getElementById('auth-subtitle');
+
+        step1.addEventListener('submit', (e) => {
+            e.preventDefault();
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            authTitle.innerText = "Two-Factor Authentication";
+            authSubtitle.innerText = "Enter the 4-digit OTP sent to your registered email";
+
+            // Auto focus first OTP box
+            setTimeout(() => document.querySelector('.otp-box').focus(), 100);
+        });
+
+        // OTP inputs auto-advance logic
+        const otpInputs = document.querySelectorAll('.otp-box');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        step2.addEventListener('submit', (e) => {
+            e.preventDefault();
+            step2.classList.add('hidden');
+            step3.classList.remove('hidden');
+            authTitle.innerText = "Face Verification";
+            authSubtitle.innerText = "Please look directly at the camera to verify your identity";
+        });
+
+        document.getElementById('start-scan-btn').addEventListener('click', () => {
+            const status = document.getElementById('scan-status');
+            const line = document.querySelector('.scanner-line');
+            const btn = document.getElementById('start-scan-btn');
+            const icon = document.getElementById('face-icon');
+
+            btn.disabled = true;
+            btn.innerText = "Scanning...";
+            status.innerText = "Scanning face...";
+            status.style.color = "#3b82f6";
+            icon.style.color = "#3b82f6";
+            line.style.display = "block";
+            line.style.animation = "scan 1.5s infinite linear";
+
+            setTimeout(() => {
+                status.innerText = "Verification Successful!";
+                status.style.color = "#10b981";
+                icon.className = "fa-regular fa-face-smile fa-3x"; // Ensure FontAwesome picks this up
+                icon.style.color = "#10b981";
+                line.style.display = "none";
+                document.getElementById('face-scanner-box').style.borderColor = "#10b981";
+                btn.innerText = "Verified";
+                btn.style.backgroundColor = "#10b981";
+                btn.style.borderColor = "#10b981";
+
+                setTimeout(() => {
+                    window.location.href = 'index.html?login=success';
+                }, 1500);
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

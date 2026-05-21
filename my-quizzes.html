@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Quizzes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-tabs {
+            display: flex;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 6px;
+            margin-bottom: 48px;
+        }
+
+        .quiz-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-tab.active {
+            background: white;
+            color: #1a202c;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-tab:hover:not(.active) {
+            color: #475569;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .empty-state-text {
+            text-align: center;
+            color: #64748b;
+            font-size: 15px;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item active"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content" style="padding: 32px 40px;">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
+                <button class="icon-btn-small" onclick="window.history.back()"><i class="fa-solid fa-chevron-left"
+                        style="font-size: 14px;"></i></button>
+                <h2 style="font-size: 26px; font-weight: 700; color: #1a202c; margin: 0;">My Quizzes</h2>
+            </div>
+
+            <div class="quiz-tabs">
+                <button class="quiz-tab active" onclick="switchTab(this, 'active')">Active (0)</button>
+                <button class="quiz-tab" onclick="switchTab(this, 'upcoming')">Upcoming (0)</button>
+                <button class="quiz-tab" onclick="switchTab(this, 'history')">History (1)</button>
+            </div>
+
+            <div id="quiz-content" class="empty-state-text">
+                No active quizzes at the moment.
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function switchTab(btn, tab) {
+            document.querySelectorAll('.quiz-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            const content = document.getElementById('quiz-content');
+            if (tab === 'active') {
+                content.innerHTML = 'No active quizzes at the moment.';
+            } else if (tab === 'upcoming') {
+                content.innerHTML = 'No upcoming quizzes scheduled.';
+            } else if (tab === 'history') {
+                content.innerHTML = '<div style="background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; text-align: left;"><h4 style="margin-bottom:8px; color:#1a202c;">React Basics Quiz</h4><p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Completed on 14 Apr 2026</p><div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid #f1f5f9; padding-top:12px;"><span style="font-weight:600; color:#10b981;">Score: 85%</span><span class="method-badge">Passed</span></div></div>';
+            }
+        }
+    </script>
+</body>
+
+</html>

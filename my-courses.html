@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Courses & Paths</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item active"><i class="fa-solid fa-book-open"></i> My Courses &
+                Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <h2 style="font-size: 24px; color: #1a202c; font-weight: 600; margin-bottom: 24px;">My Learning Content</h2>
+
+            <div class="courses-grid">
+                <!-- HTML Course -->
+                <div class="course-card">
+                    <div class="course-card-graphic" style="background-color: #fff0eb; color: #e34f26;">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <div class="course-card-content">
+                        <div class="course-tags">
+                            <span class="tag tech">Tech</span>
+                            <span class="tag duration">Week 2</span>
+                        </div>
+                        <h3 class="course-title">HTML</h3>
+                        <p class="course-desc">No description provided.</p>
+
+                        <div class="course-progress-header">
+                            <span>Progress</span>
+                            <span class="course-progress-value">0%</span>
+                        </div>
+                        <div class="course-progress-bar-bg">
+                            <div class="course-progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <button class="course-btn"><i class="fa-regular fa-circle-play"></i> Start Learning</button>
+                    </div>
+                </div>
+
+                <!-- Bootstrap Course -->
+                <div class="course-card">
+                    <div class="course-card-graphic" style="background-color: #f3e8ff; color: #7952b3;">
+                        <i class="fa-brands fa-bootstrap"></i>
+                    </div>
+                    <div class="course-card-content">
+                        <div class="course-tags">
+                            <span class="tag tech">Tech</span>
+                            <span class="tag duration">Week 4</span>
+                        </div>
+                        <h3 class="course-title">Bootstrap</h3>
+                        <p class="course-desc">No description provided.</p>
+
+                        <div class="course-progress-header">
+                            <span>Progress</span>
+                            <span class="course-progress-value">0%</span>
+                        </div>
+                        <div class="course-progress-bar-bg">
+                            <div class="course-progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <button class="course-btn"><i class="fa-regular fa-circle-play"></i> Start Learning</button>
+                    </div>
+                </div>
+
+                <!-- Javascript Course -->
+                <div class="course-card">
+                    <div class="course-card-graphic" style="background-color: #fefce8; color: #eab308;">
+                        <i class="fa-brands fa-js"></i>
+                    </div>
+                    <div class="course-card-content">
+                        <div class="course-tags">
+                            <span class="tag tech">Tech</span>
+                            <span class="tag duration">Week 5</span>
+                        </div>
+                        <h3 class="course-title">Javascript</h3>
+                        <p class="course-desc">No description provided.</p>
+
+                        <div class="course-progress-header">
+                            <span>Progress</span>
+                            <span class="course-progress-value">0%</span>
+                        </div>
+                        <div class="course-progress-bar-bg">
+                            <div class="course-progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <button class="course-btn"><i class="fa-regular fa-circle-play"></i> Start Learning</button>
+                    </div>
+                </div>
+
+                <!-- React.js Course with Dynamic Modules -->
+                <div class="course-card dynamic-module-card" style="padding-bottom: 0;">
+                    <div style="padding: 24px;">
+                        <div class="course-card-graphic" style="background-color:#eff6ff; color:#2563eb;">
+                            <i class="fa-brands fa-react"></i>
+                        </div>
+                        <div class="course-card-content" style="padding: 0;">
+                            <div class="course-tags">
+                                <span class="tag tech">Tech</span>
+                                <span class="tag duration">week 6</span>
+                            </div>
+                            <h3 class="course-title">React.js Advanced</h3>
+                            <p class="course-desc">Interactive module list enabled below.</p>
+
+                            <div class="course-progress-header">
+                                <span>Progress</span>
+                                <span class="course-progress-value">14%</span>
+                            </div>
+                            <div class="course-progress-bar-bg">
+                                <div class="course-progress-bar-fill" style="width: 14%;"></div>
+                            </div>
+                            <button class="course-btn toggle-module-btn"
+                                style="width:100%; margin-top:16px; background:#f8fafc; color:#2563eb; border: 1px solid #bfdbfe;"><i
+                                    class="fa-solid fa-layer-group"></i> View Modules</button>
+                        </div>
+                    </div>
+
+                    <!-- Hidden module list that expands on click -->
+                    <div class="module-list"
+                        style="border-top: 1px solid var(--border-color); background: #f8fafc; border-radius: 0 0 8px 8px;">
+                        <div class="module-item completed">
+                            <i class="fa-solid fa-circle-check" style="color:#10b981;"></i> <span>1. React Hooks Deep
+                                Dive</span>
+                        </div>
+                        <div class="module-item active">
+                            <i class="fa-regular fa-circle-play" style="color:var(--primary-color);"></i> <span>2.
+                                Context API & System Layout</span>
+                        </div>
+                        <div class="module-item locked">
+                            <i class="fa-solid fa-lock" style="color:#94a3b8;"></i> <span style="color:#94a3b8;">3.
+                                Redux Toolkit Advanced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Stack Course -->
+                <div class="course-card">
+                    <div class="course-card-graphic" style="background-color: #f8fafc; color: #475569;">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div class="course-card-content">
+                        <div class="course-tags">
+                            <span class="tag duration">8 Months</span>
+                            <span class="tag tech" style="margin-left: auto;">Learning Path</span>
+                        </div>
+                        <h3 class="course-title">Full Stack Web development</h3>
+                        <p class="course-desc">No description provided.</p>
+
+                        <div class="course-progress-header">
+                            <span>Progress</span>
+                            <span class="course-progress-value">3%</span>
+                        </div>
+                        <div class="course-progress-bar-bg">
+                            <div class="course-progress-bar-fill" style="width: 3%;"></div>
+                        </div>
+                        <button class="course-btn"><i class="fa-regular fa-circle-play"></i> Continue Learning</button>
+                    </div>
+                </div>
+
+                <!-- Node.js Course -->
+                <div class="course-card">
+                    <div class="course-card-graphic" style="background-color: #f0fdf4; color: #22c55e;">
+                        <i class="fa-brands fa-node-js"></i>
+                    </div>
+                    <div class="course-card-content">
+                        <div class="course-tags">
+                            <span class="tag tech">Tech</span>
+                            <span class="tag duration">week 6</span>
+                        </div>
+                        <h3 class="course-title">Node.js</h3>
+                        <p class="course-desc">No description provided.</p>
+
+                        <div class="course-progress-header">
+                            <span>Progress</span>
+                            <span class="course-progress-value">3%</span>
+                        </div>
+                        <div class="course-progress-bar-bg">
+                            <div class="course-progress-bar-fill" style="width: 3%;"></div>
+                        </div>
+                        <button class="course-btn"><i class="fa-regular fa-circle-play"></i> Continue Learning</button>
+                    </div>
+                </div>
+
+                <!-- CSS Course -->
+                <div class="course-card">
+                    <div class="course-card-graphic" style="background-color: #eff6ff; color: #3b82f6;">
+                        <i class="fa-brands fa-css3-alt"></i>
+                    </div>
+                    <div class="course-card-content">
+                        <div class="course-tags">
+                            <span class="tag tech">Tech</span>
+                            <span class="tag duration">Week 4</span>
+                        </div>
+                        <h3 class="course-title">CSS</h3>
+                        <p class="course-desc">No description provided.</p>
+
+                        <div class="course-progress-header">
+                            <span>Progress</span>
+                            <span class="course-progress-value">0%</span>
+                        </div>
+                        <div class="course-progress-bar-bg">
+                            <div class="course-progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <button class="course-btn"><i class="fa-regular fa-circle-play"></i> Start Learning</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

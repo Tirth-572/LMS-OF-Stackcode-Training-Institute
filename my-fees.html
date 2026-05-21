@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Fees</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item active"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content" style="padding-top: 24px;">
+            <div class="active-fee-summary">
+                <div class="fee-summary-header">
+                    <h3>Full Stack Web Development <span class="fee-tag">Full Payment</span></h3>
+                    <i class="fa-solid fa-chevron-down" style="color: #6b7280;"></i>
+                </div>
+                <div class="fee-summary-details">
+                    <span class="text-muted">Amount: <span class="text-dark">₹125,000</span></span>
+                    <span class="text-muted">Discount: <span class="text-green">₹25,000</span></span>
+                    <span class="text-muted">Net: <span class="text-dark">₹100,000</span></span>
+                </div>
+            </div>
+
+            <div class="payment-history-card">
+                <h2>Payment History</h2>
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label>From Date</label>
+                        <div class="input-with-icon">
+                            <input type="text" placeholder="mm/dd/yyyy">
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>To Date</label>
+                        <div class="input-with-icon">
+                            <input type="text" placeholder="mm/dd/yyyy">
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Payment Method</label>
+                        <select class="select-control">
+                            <option>All Methods</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Component Type</label>
+                        <select class="select-control">
+                            <option>All Components</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Receipt No.</th>
+                            <th>Fee Purpose</th>
+                            <th>Component</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Reference</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-row-striped">
+                            <td>30 Oct<br>2025</td>
+                            <td class="font-bold">SC012026040057</td>
+                            <td>Full Stack Web<br>Development</td>
+                            <td>Full<br>Payment</td>
+                            <td class="font-bold">₹35,000</td>
+                            <td><span class="method-badge">UPI</span></td>
+                            <td style="color: #9ca3af;">113379981804</td>
+                            <td><button class="icon-btn-small"><i class="fa-solid fa-download"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>24 Jul<br>2025</td>
+                            <td class="font-bold">SC012026040056</td>
+                            <td>Full Stack Web<br>Development</td>
+                            <td>Token</td>
+                            <td class="font-bold">₹50,000</td>
+                            <td><span class="method-badge">CHEQUE</span></td>
+                            <td style="color: #9ca3af;">000000000000133</td>
+                            <td><button class="icon-btn-small"><i class="fa-solid fa-download"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

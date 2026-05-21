@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Attendance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item active"><i class="fa-regular fa-calendar-check"></i> My
+                Attendance</a>
+            <a href="my-sessions.html" class="nav-item"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content" style="padding-top: 24px;">
+            <div class="attendance-banner">
+                <div class="attendance-banner-logo">
+                    <div class="logo">Stack<span class="highlight">C</span>ode</div>
+                    <div class="subtitle">TRAINING INSTITUTE</div>
+                </div>
+                <div class="attendance-banner-content">
+                    <div class="banner-date">
+                        <i class="fa-regular fa-calendar"></i> Friday, April 17th, 2026
+                    </div>
+                    <div class="banner-title">Welcome back, Tirth</div>
+                    <div class="banner-desc">Track your daily attendance progress and manage your regularization
+                        requests efficiently.</div>
+                </div>
+            </div>
+
+            <div class="attendance-controls">
+                <div class="month-selector">
+                    <button class="icon-btn-small" style="padding: 8px;"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <span class="current-month"><i class="fa-regular fa-calendar"></i> April 2026</span>
+                    <button class="icon-btn-small" style="padding: 8px;"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button class="btn-primary" style="background-color: var(--primary-color);">
+                    <i class="fa-regular fa-clock"></i> Apply Regularization
+                </button>
+            </div>
+
+            <div class="attendance-stats">
+                <div class="a-stat-card a-stat-success">
+                    <div class="a-stat-header">
+                        <span>Days Present</span>
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <div class="a-stat-value">7 <small>days</small></div>
+                    <div class="a-stat-desc">Successfully attended classes</div>
+                    <div class="progress-bar-bg" title="23% Attendance">
+                        <div class="progress-bar-fill" style="width: 23%; background-color: #10b981;"></div>
+                    </div>
+                </div>
+
+                <div class="a-stat-card a-stat-danger">
+                    <div class="a-stat-header">
+                        <span>Days Absent</span>
+                        <i class="fa-regular fa-circle-xmark"></i>
+                    </div>
+                    <div class="a-stat-value">1 <small>days</small></div>
+                    <div class="a-stat-desc">Missed sessions this month</div>
+                    <div class="progress-bar-bg" title="3% Absence">
+                        <div class="progress-bar-fill" style="width: 3%; background-color: #ef4444;"></div>
+                    </div>
+                </div>
+
+                <div class="a-stat-card a-stat-info">
+                    <div class="a-stat-header">
+                        <span>Regularization</span>
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="a-stat-split">
+                        <div>
+                            <div class="a-stat-value" style="margin-bottom: 0;">0</div>
+                            <span>Applied</span>
+                        </div>
+                        <div style="border-left: 1px solid #bfdbfe; padding-left: 20px;">
+                            <div class="a-stat-value" style="margin-bottom: 0;">0</div>
+                            <span style="color: #10b981;">Approved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-history-card">
+                <h2>Attendance Logs</h2>
+                <p style="color: #64748b; font-size: 14px; margin-top: -16px; margin-bottom: 24px;">Daily logs for April
+                    2026</p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">Wed, 1 Apr</td>
+                            <td><span class="attendance-pill leave"><i class="fa-regular fa-clock"></i> Leave</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Thu, 2 Apr</td>
+                            <td><span class="attendance-pill present"><i class="fa-regular fa-circle-check"></i>
+                                    Present</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Fri, 3 Apr</td>
+                            <td><span class="attendance-pill leave"><i class="fa-regular fa-clock"></i> Leave</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Sat, 4 Apr</td>
+                            <td><span class="attendance-pill off"><i class="fa-regular fa-calendar"></i> Weekly
+                                    Off</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Sun, 5 Apr</td>
+                            <td><span class="attendance-pill off"><i class="fa-regular fa-calendar"></i> Weekly
+                                    Off</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Mon, 6 Apr</td>
+                            <td><span class="attendance-pill leave"><i class="fa-regular fa-clock"></i> Leave</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

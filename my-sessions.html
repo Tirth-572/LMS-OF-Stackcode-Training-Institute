@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackCode - My Sessions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .file-upload-live {
+            border: 2px dashed var(--border-color);
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-upload-live:hover {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">Stack<span class="highlight">C</span>ode</h1>
+            <p class="subtitle">TRAINING INSTITUTE</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar"><i class="fa-regular fa-user"></i></div>
+            <div class="user-details">
+                <span class="user-name">Tirth Vadariya</span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-shapes"></i> Dashboard</a>
+            <a href="my-tasks.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> My Tasks</a>
+            <a href="my-courses.html" class="nav-item"><i class="fa-solid fa-book-open"></i> My Courses & Paths</a>
+            <a href="my-fees.html" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> My Fees</a>
+            <a href="my-leaves.html" class="nav-item"><i class="fa-regular fa-calendar"></i> My Leaves</a>
+            <a href="my-quizzes.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Quizzes</a>
+            <a href="my-attendance.html" class="nav-item"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="my-sessions.html" class="nav-item active"><i class="fa-solid fa-video"></i> My Sessions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="icon-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><i class="fa-solid fa-bug"></i></button>
+                <div class="notification-container">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <span class="dot"></span>
+                </div>
+                <div class="header-user" onclick="window.location.href='profile.html'">
+                    <div class="avatar text-avatar">TV</div>
+                    <div class="user-details">
+                        <span class="user-name">Tirth Vadariya</span>
+                        <span class="user-role" id="headerRole">Student</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <div>
+                    <h2 class="page-title">Live Sessions</h2>
+                    <p class="page-subtitle">Manage and attend your live scheduled classes.</p>
+                </div>
+                <div class="session-tabs" style="display:flex; gap:16px;">
+                    <button class="btn-primary" id="studentModeBtn">Student View</button>
+                    <button class="btn-secondary" id="facultyModeBtn"
+                        style="background:#f1f5f9; border:none; color:#64748b;">Faculty View</button>
+                </div>
+            </div>
+
+            <div class="summary-card"
+                style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-left: 4px solid var(--primary-color);">
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">MERN Stack web development</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">Topic: Authentication
+                        Context in React</p>
+                    <div style="display:flex; gap:12px; font-size: 12px; font-weight: 600; color: #64748b;">
+                        <span><i class="fa-regular fa-clock" style="color:var(--primary-color);"></i> 3:00 PM - 5:00
+                            PM</span>
+                        <span><i class="fa-solid fa-chalkboard-user" style="color:var(--primary-color);"></i> Preeti
+                            Sharma</span>
+                    </div>
+                </div>
+                <button class="btn-primary" id="joinSessionBtn" style="padding: 12px 24px;"><i
+                        class="fa-solid fa-arrow-right-to-bracket" style="margin-right:8px;"></i> Join Session in
+                    App</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Attendance Modal -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="modal-header">
+                <h3>Mark Attendance</h3>
+                <button class="close-modal-btn"
+                    onclick="document.getElementById('studentModal').classList.remove('active')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 32px 24px;">
+                <div
+                    style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid var(--border-color); margin-bottom: 24px;">
+                    <i class="fa-solid fa-qrcode fa-6x" style="color:#1a202c; margin-bottom: 16px;"></i>
+                    <p style="font-size: 14px; color: var(--text-muted);">Present this QR code to your trainer to be
+                        verified.</p>
+                </div>
+
+                <div style="position: relative; text-align: center; margin: 24px 0;">
+                    <hr style="border-color: #e2e8f0;">
+                    <span
+                        style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: white; padding: 0 10px; font-size: 12px; font-weight: 600; color: #94a3b8;">OR</span>
+                </div>
+
+                <h4 style="font-size: 14px; margin-bottom: 12px;">Enter Mobile OTP</h4>
+                <div class="otp-inputs" style="margin-bottom: 16px;">
+                    <input type="text" maxlength="1" class="otp-box"><input type="text" maxlength="1"
+                        class="otp-box"><input type="text" maxlength="1" class="otp-box"><input type="text"
+                        maxlength="1" class="otp-box">
+                </div>
+                <button class="btn-primary"
+                    onclick="alert('Attendance Marked Successfully!'); document.getElementById('studentModal').classList.remove('active');"
+                    style="width: 100%;">Submit Mobile OTP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Faculty Authentication Modal -->
+    <div class="modal-overlay" id="facultyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Faculty Authentication</h3>
+                <button class="close-modal-btn"
+                    onclick="document.getElementById('facultyModal').classList.remove('active')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; text-align: center;">Trainer
+                    authentication is required to start the session. Complete the steps below.</p>
+
+                <div style="display:flex; flex-direction:column; gap:24px;">
+                    <!-- OTP -->
+                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+                        <h4 style="font-size: 14px; margin-bottom: 12px;"><i class="fa-solid fa-mobile-screen-button"
+                                style="color:var(--primary-color); margin-right:8px;"></i> 1. Verify Trainer OTP</h4>
+                        <div class="otp-inputs" style="margin-bottom: 0;">
+                            <input type="text" maxlength="1" class="otp-box"><input type="text" maxlength="1"
+                                class="otp-box"><input type="text" maxlength="1" class="otp-box"><input type="text"
+                                maxlength="1" class="otp-box">
+                        </div>
+                    </div>
+
+                    <!-- Face Scan -->
+                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+                        <h4 style="font-size: 14px; margin-bottom: 12px;"><i class="fa-solid fa-user-check"
+                                style="color:var(--primary-color); margin-right:8px;"></i> 2. Face Verification</h4>
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div class="face-scanner"
+                                style="width: 80px; height: 80px; margin: 0; border: 2px dashed #94a3b8;">
+                                <i class="fa-solid fa-user-lock fa-lg" style="color:#94a3b8;"></i>
+                            </div>
+                            <button class="btn-secondary">Start Face Scan</button>
+                        </div>
+                    </div>
+
+                    <!-- Photo Evidence -->
+                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+                        <h4 style="font-size: 14px; margin-bottom: 8px;"><i class="fa-solid fa-camera"
+                                style="color:var(--primary-color); margin-right:8px;"></i> 3. Live Cabin Photo Evidence
+                        </h4>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Take a clear photo of
+                            your cabin/office space. Gallery uploads are disabled for security.</p>
+
+                        <label for="cameraInput" class="file-upload-live">
+                            <i class="fa-solid fa-camera fa-2x" style="color: #94a3b8;"></i>
+                            <span style="font-size: 14px; font-weight: 500; color: #475569;">Tap to Launch Camera</span>
+                        </label>
+                        <!-- capture="environment" ensures device camera is used natively, preventing gallery access on mobile OS -->
+                        <input type="file" id="cameraInput" accept="image/*" capture="environment"
+                            style="display:none;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary"
+                    onclick="alert('Session Authentication Complete! Starting Session...'); document.getElementById('facultyModal').classList.remove('active');"
+                    style="width: 100%;">Finalize Authentication</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let isStudent = true;
+
+        document.getElementById('studentModeBtn').addEventListener('click', () => {
+            isStudent = true;
+            document.getElementById('studentModeBtn').className = 'btn-primary';
+            document.getElementById('studentModeBtn').style.background = '';
+            document.getElementById('studentModeBtn').style.color = '';
+
+            document.getElementById('facultyModeBtn').className = 'btn-secondary';
+            document.getElementById('facultyModeBtn').style.background = '#f1f5f9';
+            document.getElementById('facultyModeBtn').style.border = 'none';
+            document.getElementById('facultyModeBtn').style.color = '#64748b';
+
+            document.getElementById('headerRole').innerText = 'Student';
+            document.getElementById('joinSessionBtn').innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket" style="margin-right:8px;"></i> Join Session in App';
+        });
+
+        document.getElementById('facultyModeBtn').addEventListener('click', () => {
+            isStudent = false;
+            document.getElementById('facultyModeBtn').className = 'btn-primary';
+            document.getElementById('facultyModeBtn').style.background = '';
+            document.getElementById('facultyModeBtn').style.color = '';
+
+            document.getElementById('studentModeBtn').className = 'btn-secondary';
+            document.getElementById('studentModeBtn').style.background = '#f1f5f9';
+            document.getElementById('studentModeBtn').style.border = 'none';
+            document.getElementById('studentModeBtn').style.color = '#64748b';
+
+            document.getElementById('headerRole').innerText = 'Faculty/Trainer';
+            document.getElementById('joinSessionBtn').innerHTML = '<i class="fa-solid fa-chalkboard-user" style="margin-right:8px;"></i> Authenticate & Start Session';
+        });
+
+        document.getElementById('joinSessionBtn').addEventListener('click', () => {
+            if (isStudent) {
+                document.getElementById('studentModal').classList.add('active');
+            } else {
+                document.getElementById('facultyModal').classList.add('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
